@@ -65,13 +65,14 @@ jobs:
         with:
           path: artifacts
 
-      - name: List artifacts
-        run: ls -R artifacts
-
       - name: Prepare release files
         run: |
           mkdir -p release
-          find artifacts -type f -exec cp {} release/ \;
+          cp artifacts/inputshare-windows-x64.exe/inputshare.exe release/inputshare-windows-x64.exe
+          cp artifacts/inputshare-linux-x64/inputshare release/inputshare-linux-x64
+          cp artifacts/inputshare-macos-x64/inputshare release/inputshare-macos-x64
+          cp artifacts/inputshare-macos-arm64/inputshare release/inputshare-macos-arm64
+          chmod +x release/inputshare-*
 
       - name: Create Release
         uses: softprops/action-gh-release@v1
